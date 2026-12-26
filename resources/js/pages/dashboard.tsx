@@ -1,36 +1,42 @@
-import { Head } from '@inertiajs/react';
-import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
-import { dashboard } from '@/routes';
+import { Head } from "@inertiajs/react";
+import { dashboard } from "@/routes";
+import { PackageSearch } from "lucide-react";
 
 export default function Dashboard() {
-    return (
-        <>
-            <Head title="Dashboard" />
-            <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                </div>
-                <div className="relative min-h-[100vh] flex-1 overflow-hidden rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border">
-                    <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                </div>
-            </div>
-        </>
-    );
+  return (
+    <>
+      <Head title="Dashboard" />
+
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 p-6 lg:p-10">
+        <header>
+          <p className="text-sm text-muted-foreground">StockFlow / Overview</p>
+
+          <h1 className="mt-2 text-3xl font-semibold">Ringkasan Inventaris</h1>
+
+          <p className="mt-2 text-muted-foreground">
+            Pantau produk dan pergerakan stok dari satu tempat.
+          </p>
+        </header>
+
+        <section className="flex min-h-72 flex-col items-center justify-center rounded-xl border border-dashed bg-card p-8 text-center">
+          <PackageSearch className="mb-4 size-10 text-muted-foreground" />
+
+          <h2 className="text-lg font-semibold">Belum ada produk</h2>
+
+          <p className="mt-2 max-w-sm text-sm text-muted-foreground">
+            Ringkasan stok akan muncul setelah produk pertama ditambahkan.
+          </p>
+        </section>
+      </main>
+    </>
+  );
 }
 
 Dashboard.layout = {
-    breadcrumbs: [
-        {
-            title: 'Dashboard',
-            href: dashboard(),
-        },
-    ],
+  breadcrumbs: [
+    {
+      title: "Dashboard",
+      href: dashboard(),
+    },
+  ],
 };
