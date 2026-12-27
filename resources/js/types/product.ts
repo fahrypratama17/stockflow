@@ -29,4 +29,18 @@ export type ProductFormProps = {
   name: string;
   unit: string;
   min_stock: number;
-}
+};
+
+export type FormProduct = {
+  id: number;
+  name: string;
+  sku: string;
+  unit: string;
+  stock_qty: number;
+};
+
+export type StockFormData = {
+  type: "in" | "out";
+  quantity: string;
+  note: string;
+};
