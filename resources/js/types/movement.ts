@@ -5,7 +5,7 @@ export type Movement = {
   stock_before: number;
   stock_after: number;
   note: string | null;
-  create_at: string;
+  created_at: string;
   product: {
     name: string;
     sku: string;
