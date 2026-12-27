@@ -28,14 +28,14 @@ class ProductController extends Controller
         ->paginate(10)
         ->withQueryString();
 
-      return Inertia::render('products/index', [
+      return Inertia::render('products/ProductIndex', [
         'products' => $products,
         'filters' => ['search' => $search],
       ]);
     }
 
   public function create(): Response {
-    return Inertia::render('products/form', [
+    return Inertia::render('products/ProductForm', [
       'product' => null,
     ]);
   }
@@ -53,7 +53,7 @@ class ProductController extends Controller
   public function edit(Product $product): Response {
     Gate::authorize('view', $product);
 
-    return Inertia::render('products/form', [
+    return Inertia::render('products/ProductForm', [
       'product' => $product->only(['id', 'sku', 'name', 'unit', 'min_stock']),
     ]);
   }
