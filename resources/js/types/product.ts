@@ -22,3 +22,11 @@ export type ProductProps = {
     search: string;
   };
 };
+
+export type ProductFormProps = {
+  id: number;
+  sku: string;
+  name: string;
+  unit: string;
+  min_stock: number;
+}
