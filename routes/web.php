@@ -13,6 +13,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
   Route::get('/products/{product}/stock', [StockMovementController::class, 'create'])->name('products.stock.create');
   Route::post('/products/{product}/movements', [StockMovementController::class, 'store'])->name('products.stock.store');
+
+  Route::get('/movements', [StockMovementController::class, 'index',])->name('movements.index');
 });
 
 require __DIR__.'/settings.php';
