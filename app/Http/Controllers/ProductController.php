@@ -50,11 +50,11 @@ class ProductController extends Controller
       ->with('success', 'Produk berhasil ditambahkan.');
   }
 
-  public function edit(Product $products): Response {
-    Gate::authorize('view', $products);
+  public function edit(Product $product): Response {
+    Gate::authorize('view', $product);
 
     return Inertia::render('products/form', [
-      'product' => $products->only(['id', 'sku', 'name', 'unit', 'min_stock']),
+      'product' => $product->only(['id', 'sku', 'name', 'unit', 'min_stock']),
     ]);
   }
 
