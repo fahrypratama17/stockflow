@@ -90,6 +90,12 @@ const ProductIndex = ({ products, filters }: ProductProps) => {
                       />
                       <td className="py-4 text-right">
                         <Link
+                          href={`/products/${product.id}/stock`}
+                          className="mr-4 font-medium text-primary hover:underlines"
+                        >
+                          Ubah stok
+                        </Link>
+                        <Link
                           href={`/products/${product.id}/edit`}
                           className="mr-4 font-medium text-primary hover:underline"
                         >
