@@ -1,14 +1,18 @@
 <?php
 
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\StockMovementController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
   Route::inertia('dashboard', 'dashboard')->name('dashboard');
+
   Route::resource('products', ProductController::class)->except(['show']);
 
+  Route::get('/products/{product}/stock', [StockMovementController::class, 'create'])->name('products.stock.create');
+  Route::post('/products/{product}/movements', [StockMovementController::class, 'store'])->name('products.stock.store');
 });
 
 require __DIR__.'/settings.php';
