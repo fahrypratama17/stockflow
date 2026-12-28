@@ -1,6 +1,7 @@
 import { NavigationProps } from "@/types/welcome";
 import { Link } from "@inertiajs/react";
 import { ArrowDown, ArrowRight } from "lucide-react";
+import ProductPreview from './ProductPreview';
 
 const HeroSection = ({ navigation }: NavigationProps) => {
   return (
@@ -55,6 +56,8 @@ const HeroSection = ({ navigation }: NavigationProps) => {
               Dibuat untuk membantu pencatatan inventaris sehari-hari.
             </p>
           </div>
+
+          <ProductPreview />
         </div>
       </div>
     </section>
