@@ -9,6 +9,6 @@ export type Benefit = {
 export type WelcomeNavigation = {
   isAuthenticated: boolean;
   primaryHref: string;
-  primaryLabe: string;
+  primaryLabel: string;
   loginHref: string;
 }
