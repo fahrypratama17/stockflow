@@ -1,28 +1,39 @@
-import { Head } from "@inertiajs/react";
+import { Head, Link } from "@inertiajs/react";
 import { dashboard } from "@/routes";
 import {
+  ArrowDownLeft,
   ArrowLeftRight,
+  ArrowUpRight,
   Boxes,
   PackageSearch,
   TriangleAlert,
 } from "lucide-react";
+import { DashboardProps } from "@/types/dashboard";
+import { dateFormatter, numberFormatter } from "@/hooks/use-dashboard";
+import StockStatusBadge from "@/components/stock-status-badge";
 
-const summaryCards = [
-  {
-    label: "Total produk",
-    icon: Boxes,
-  },
-  {
-    label: "Stok menipis",
-    icon: TriangleAlert,
-  },
-  {
-    label: "Transaksi",
-    icon: ArrowLeftRight,
-  },
-];
-
-export default function Dashboard() {
+export default function Dashboard({
+  summary,
+  lowStockProducts,
+  recentMovements,
+}: DashboardProps) {
+  const summaryCards = [
+    {
+      label: "Total produk",
+      value: summary.totalProducts,
+      icon: Boxes,
+    },
+    {
+      label: "Stok menipis",
+      value: summary.totalProducts,
+      icon: TriangleAlert,
+    },
+    {
+      label: "Transaksi",
+      value: summary.totalProducts,
+      icon: ArrowLeftRight,
+    },
+  ];
   return (
     <>
       <Head title="Dashboard" />
@@ -57,30 +68,123 @@ export default function Dashboard() {
                   </span>
                 </div>
 
-                <p className="mt-5 text-3xl font-bold tabular-nums">—</p>
-
-                <p className="mt-1 text-xs text-muted-foreground">
-                  Belum ada data
+                <p className="mt-5 text-3xl font-bold tabular-nums">
+                  {numberFormatter.format(card.value)}
                 </p>
               </article>
             );
           })}
         </section>
 
-        <section className="rounded-xl border bg-card px-6 py-16 text-center shadow-sm">
-          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-secondary text-primary">
-            <PackageSearch className="size-7" />
-          </div>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <section className="rounded-xl border bg-card p-5 shadow-sm">
+            <div className="flex items-center justify-between gap-4">
+              <h2 className="text-lg font-semibold">Perlu perhatian</h2>
 
-          <h2 className="mt-5 text-lg font-semibold">
-            Inventaris masih kosong
-          </h2>
+              <Link
+                href="/products"
+                className="text-sm font-medium text-primary hover:underline"
+              >
+                Lihat produk
+              </Link>
+            </div>
 
-          <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
-            Produk dan aktivitas stok akan tampil di sini setelah data
-            inventaris ditambahkan.
-          </p>
-        </section>
+            {lowStockProducts.length === 0 ? (
+              <p className="mt-6 text-sm text-muted-foreground">
+                Tidak ada produk yang perlu direstok.
+              </p>
+            ) : (
+              <ul className="mt-5 divide-y">
+                {lowStockProducts.map((product) => (
+                  <li
+                    key={product.id}
+                    className="flex flex-wrap items-center justify-between gap-3 py-4"
+                  >
+                    <div>
+                      <p className="font-medium">{product.name}</p>
+
+                      <p className="font-mono text-xs text-muted-foreground">
+                        {product.sku}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <span className="text-sm font-semibold tabular-nums">
+                        {product.stock_qty} {product.unit}
+                      </span>
+
+                      <StockStatusBadge
+                        stock={product.stock_qty}
+                        minimumStock={product.min_stock}
+                      />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className="rounded-xl border bg-card p-5 shadow-sm">
+            <div className="flex items-center justify-between gap-4">
+              <h2 className="text-lg font-semibold">Transaksi terbaru</h2>
+
+              <Link
+                href="/movements"
+                className="text-sm font-medium text-primary hover:underline"
+              >
+                Lihat riwayat
+              </Link>
+            </div>
+
+            {recentMovements.length === 0 ? (
+              <p className="mt-6 text-sm text-muted-foreground">
+                Belum ada transaksi stok.
+              </p>
+            ) : (
+              <ul className="mt-5 divide-y">
+                {recentMovements.map((movement) => {
+                  const isIncoming = movement.type === "in";
+
+                  return (
+                    <li
+                      key={movement.id}
+                      className="flex items-center gap-3 py-4"
+                    >
+                      <span className="rounded-lg bg-secondary p-2">
+                        {isIncoming ? (
+                          <ArrowDownLeft className="size-4 text-stock-safe-text" />
+                        ) : (
+                          <ArrowUpRight className="size-4 text-stock-low-text" />
+                        )}
+                      </span>
+
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-medium">
+                          {movement.product?.name ?? "Produk tidak tersedia"}
+                        </p>
+
+                        <time
+                          dateTime={movement.created_at}
+                          className="text-xs text-muted-foreground"
+                        >
+                          {dateFormatter.format(new Date(movement.created_at))}
+                        </time>
+                      </div>
+
+                      <span className="text-sm font-semibold tabular-nums">
+                        {isIncoming ? "+" : "−"}
+                        {numberFormatter.format(movement.quantity)}
+                        {movement.product?.unit
+                          ? ` ${movement.product.unit}`
+                          : ""}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        </div>
       </main>
     </>
   );
