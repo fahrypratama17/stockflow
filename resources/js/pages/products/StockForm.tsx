@@ -75,7 +75,7 @@ const StockForm = ({ product }: { product: FormProduct }) => {
               id="quantity"
               type="number"
               min="1"
-              step="2"
+              step="1"
               required
               value={data.quantity}
               onChange={(event) => setData("quantity", event.target.value)}
