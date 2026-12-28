@@ -12,3 +12,7 @@ export type WelcomeNavigation = {
   primaryLabel: string;
   loginHref: string;
 }
+
+export type NavigationProps = {
+  navigation: WelcomeNavigation;
+}
