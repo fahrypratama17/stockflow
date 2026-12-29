@@ -167,7 +167,7 @@
 
   @media (min-width: 48rem) {
     .navbar.scrolled {
-      @apply mt-8 w-[90%] rounded-full border border-primary bg-card/90 py-2;
+      @apply mt-8 w-[90%] rounded-full border border-primary bg-card/90;
     }
 
     .navbar.not-scrolled {
