@@ -1,11 +1,14 @@
 import { NavigationProps } from "@/types/welcome";
 import { Link } from "@inertiajs/react";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import ProductPreview from './ProductPreview';
+import ProductPreview from "./ProductPreview";
 
 const HeroSection = ({ navigation }: NavigationProps) => {
   return (
-    <section id="top" className="welcome-hero relative overflow-hidden">
+    <section id="top" className="relative overflow-hidden">
+      <div className="pointer-events-none absolute -right-32 top-8 size-128 rounded-full bg-primary/10 blur-3xl" />
+      <div className="pointer-events-none absolute -left-40 bottom-0 size-96 rounded-full bg-primary/5 blur-3xl" />
+
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-20 md:px-8 lg:grid-cols-2 lg:gap-10 lg:py-32">
         <div className="relative z-10">
           <div
