@@ -1,32 +1,27 @@
 import { NavigationProps } from "@/types/welcome";
 import { Link } from "@inertiajs/react";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import ProductPreview from "./ProductPreview";
 
 const HeroSection = ({ navigation }: NavigationProps) => {
   return (
-    <section id="top" className="relative overflow-hidden">
+    <section
+      id="top"
+      className="relative flex items-center bg-cover bg-center h-screen"
+      style={{ backgroundImage: "url('/images/hero.webp')" }}
+    >
       <div className="pointer-events-none absolute -right-32 top-8 size-128 rounded-full bg-primary/10 blur-3xl" />
       <div className="pointer-events-none absolute -left-40 bottom-0 size-96 rounded-full bg-primary/5 blur-3xl" />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-20 md:px-8 lg:grid-cols-2 lg:gap-10 lg:py-32">
+      <div className="mx-auto grid w-[90%] items-center gap-14 lg:grid-cols-2 lg:gap-10 ">
         <div className="relative z-10">
-          <div
-            data-hero
-            className="inline-flex items-center gap-2 rounded-xl border border-primary/20 bg-accent px-4 py-2 text-xs font-semibold text-accent-foreground"
-          >
-            <span className="size-2 rounded-full bg-primary" />
-            Inventaris yang lebih mudah dipantau
-          </div>
-          
           <h1
             id="hero-title"
             data-hero
-            className="mt-7 max-w-2xl text-5xl font-bold leading-[1.08] tracking-tight sm:text-6xl"
+            className="max-w-2xl text-5xl font-bold leading-[1.08] tracking-tight sm:text-6xl"
           >
-            Stok tertata.
+            Stok tertata
             <br />
-            <span className="text-primary">Bisnis lebih tenang.</span>
+            <span className="text-primary">Bisnis lebih tenang</span>
           </h1>
 
           <p
@@ -54,12 +49,6 @@ const HeroSection = ({ navigation }: NavigationProps) => {
               <ArrowDown className="size-4" />
             </a>
           </div>
-
-          <p data-hero className="mt-7 text-sm text-muted-foreground">
-            Dibuat untuk membantu pencatatan inventaris sehari-hari.
-          </p>
-
-          <ProductPreview />
         </div>
       </div>
     </section>
