@@ -7,7 +7,7 @@ const CTASection = ({ navigation }: NavigationProps) => {
     <section id="start" className="px-5 pb-24 md:px-8">
       <div
         data-reveal
-        className="welcome-cta mx-auto max-w-7xl overflow-hidden rounded-4xl bg-primary px-7 py-16 text-center text-primary-foreground sm:px-12"
+        className="relative mx-auto max-w-7xl overflow-hidden rounded-4xl bg-primary px-7 py-16 text-center text-primary-foreground sm:px-12"
       >
         <p className="text-sm font-bold uppercase tracking-[0.2em] opacity-80">
           Mulai sekarang
