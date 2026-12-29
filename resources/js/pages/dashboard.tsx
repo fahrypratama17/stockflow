@@ -5,7 +5,6 @@ import {
   ArrowLeftRight,
   ArrowUpRight,
   Boxes,
-  PackageSearch,
   TriangleAlert,
 } from "lucide-react";
 import { DashboardProps } from "@/types/dashboard";
