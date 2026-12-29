@@ -5,6 +5,9 @@ import { ArrowRight } from "lucide-react";
 const CTASection = ({ navigation }: NavigationProps) => {
   return (
     <section id="start" className="px-5 pb-24 md:px-8">
+      <div className="pointer-events-none absolute -left-20 -top-24 size-72 rounded-full bg-white/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -right-16 size-80 rounded-full bg-white/10 blur-3xl" />
+
       <div
         data-reveal
         className="relative mx-auto max-w-7xl overflow-hidden rounded-4xl bg-primary px-7 py-16 text-center text-primary-foreground sm:px-12"
