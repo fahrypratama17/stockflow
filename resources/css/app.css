@@ -144,7 +144,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/50 scroll-smooth;
   }
 
   body {
@@ -157,5 +157,31 @@
   select,
   textarea {
     @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
+  }
+}
+
+@layer components {
+  .navbar {
+    @apply fixed inset-x-0 top-0 z-100 mx-auto flex items-center justify-center text-card-foreground transition-all duration-300;
+  }
+
+  @media (min-width: 48rem) {
+    .navbar.scrolled {
+      @apply mt-8 w-[90%] rounded-full border border-primary bg-card/90 py-2;
+    }
+
+    .navbar.not-scrolled {
+      @apply w-full border-b border-primary bg-card;
+    }
+  }
+
+  @media (max-width: 47.999rem) {
+    .navbar-mobile.scrolled-mobile {
+      @apply mt-8 w-[90%] rounded-full border-2 border-primary bg-card px-4 py-3;
+    }
+
+    .navbar-mobile.not-scrolled-mobile {
+      @apply w-full border-b-2 border-primary bg-card px-4 pb-3 pt-2;
+    }
   }
 }
