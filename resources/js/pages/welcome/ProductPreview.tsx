@@ -4,7 +4,7 @@ const ProductPreview = () => {
   return (
     <div
       data-hero
-      className="welcome-preview relative mx-auto w-full max-w-xl rounded-4xl border border-border bg-card p-4 shadow-2xl shadow-primary/10 sm:p-6"
+      className="relative mx-auto w-full max-w-xl rounded-4xl border border-border bg-card p-4 shadow-2xl shadow-primary/10 sm:p-6"
     >
       <div className="mb-6 flex items-center justify-between border-b border-border pb-5">
         <div>
