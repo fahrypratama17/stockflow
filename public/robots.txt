@@ -1,2 +1,17 @@
 User-agent: *
-Disallow:
+Allow: /
+
+Disallow: /dashboard
+Disallow: /products
+Disallow: /stock-movements
+Disallow: /settings
+Disallow: /profile
+Disallow: /api/
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /confirm-password
+
+Sitemap: https://domain-stockflow.com/sitemap.xml
