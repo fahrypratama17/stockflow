@@ -1,43 +1,13 @@
-import {
-  ArrowLeftRight,
-  ChartNoAxesCombined,
-  Check,
-  PackagePlus,
-  Workflow,
-} from "lucide-react";
-
-const steps = [
-  {
-    id: "01",
-    icon: PackagePlus,
-    title: "Tambahkan produk",
-    description:
-      "Daftarkan produk, lengkapi identitas barang, dan tentukan batas minimum persediaan.",
-  },
-  {
-    id: "02",
-    icon: ArrowLeftRight,
-    title: "Catat pergerakan stok",
-    description:
-      "Catat barang masuk dan keluar dengan jumlah persediaan yang diperbarui secara otomatis.",
-  },
-  {
-    id: "03",
-    icon: ChartNoAxesCombined,
-    title: "Pantau persediaan",
-    description:
-      "Lihat kondisi stok terkini dan telusuri setiap perubahan melalui riwayat transaksi.",
-  },
-];
+import { steps } from "@/data/welcome";
 
 const AboutSection = () => {
   return (
-    <section
-      id="about"
-      className="bg-card py-24 lg:py-32"
-    >
+    <section id="about" className="bg-card py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div data-reveal className="mx-auto max-w-3xl text-center flex flex-col gap-8">
+        <div
+          data-reveal
+          className="mx-auto max-w-3xl text-center flex flex-col gap-8"
+        >
           <h2
             id="about-title"
             className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
@@ -66,7 +36,6 @@ const AboutSection = () => {
                     viewBox="0 0 200 40"
                     fill="none"
                     preserveAspectRatio="none"
-                    aria-hidden="true"
                     className="pointer-events-none absolute top-10 left-[calc(50%+3.75rem)] hidden h-8 w-[calc(100%-5.5rem)] text-primary/40 md:block"
                   >
                     <path
@@ -81,11 +50,7 @@ const AboutSection = () => {
                 )}
 
                 <div className="relative z-10 flex size-28 items-center justify-center rounded-full border border-dashed border-primary/50 bg-primary/5">
-                  <Icon
-                    className="size-10 text-primary"
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
+                  <Icon className="size-10 text-primary" strokeWidth={1.5} />
                 </div>
 
                 <div className="mt-8 max-w-xs">

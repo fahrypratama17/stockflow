@@ -1,3 +1,5 @@
+import { ArrowLeftRight, ChartNoAxesCombined, PackagePlus } from 'lucide-react';
+
 export const benefits = [
   {
     title: "Produk lebih tertata",
@@ -22,5 +24,29 @@ export const benefits = [
     image: "/images/stock-validation.svg",
     className: "lg:col-span-2 bg-primary/5",
     imageClassName: "h-24 sm:h-28",
+  },
+];
+
+export const steps = [
+  {
+    id: "01",
+    icon: PackagePlus,
+    title: "Tambahkan produk",
+    description:
+      "Daftarkan produk, lengkapi identitas barang, dan tentukan batas minimum persediaan.",
+  },
+  {
+    id: "02",
+    icon: ArrowLeftRight,
+    title: "Catat pergerakan stok",
+    description:
+      "Catat barang masuk dan keluar dengan jumlah persediaan yang diperbarui secara otomatis.",
+  },
+  {
+    id: "03",
+    icon: ChartNoAxesCombined,
+    title: "Pantau persediaan",
+    description:
+      "Lihat kondisi stok terkini dan telusuri setiap perubahan melalui riwayat transaksi.",
   },
 ];
