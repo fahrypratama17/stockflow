@@ -34,7 +34,7 @@ const AboutSection = () => {
   return (
     <section
       id="about"
-      className="border-y border-border bg-card py-24 lg:py-32"
+      className="bg-card py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div data-reveal className="mx-auto max-w-3xl text-center flex flex-col gap-8">

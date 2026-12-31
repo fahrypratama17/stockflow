@@ -13,7 +13,7 @@ import WelcomeFooter from "./welcome/WelcomeFooter";
 export default function Welcome() {
   const rootRef = useRef<HTMLDivElement>(null);
   const cursorRef = useWelcomeCursor(rootRef);
-  const { navigation, benefits, year } = useWelcomeContent();
+  const { navigation, year } = useWelcomeContent();
 
   useWelcomeAnimations(rootRef);
 
@@ -39,7 +39,7 @@ export default function Welcome() {
         <main>
           <HeroSection navigation={navigation} />
           <AboutSection />
-          <BenefitSection benefits={benefits} />
+          <BenefitSection />
           <CTASection navigation={navigation} />
         </main>
 
