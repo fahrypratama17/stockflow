@@ -2,19 +2,10 @@ import { NavigationProps } from "@/types/welcome";
 import Brand from "./Brand";
 import { Link } from "@inertiajs/react";
 import { ArrowRight } from "lucide-react";
-import { useEffect, useState } from 'react';
+import useScrollThreshold from "@/hooks/use-scroll-threshold";
 
 const WelcomeHeader = ({ navigation }: NavigationProps) => {
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const updateScroll = () => setIsScrolled(window.scrollY > 32);
-
-    updateScroll();
-    window.addEventListener("scroll", updateScroll, { passive: true });
-
-    return () => window.removeEventListener("scroll", updateScroll);
-  }, []);
+  const isScrolled = useScrollThreshold();
 
   return (
     <header
