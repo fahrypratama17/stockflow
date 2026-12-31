@@ -1,5 +1,3 @@
-import { Boxes } from "lucide-react";
-
 const Brand = () => {
   return (
     <a
