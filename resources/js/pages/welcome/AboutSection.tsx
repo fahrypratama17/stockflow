@@ -16,7 +16,7 @@ const AboutSection = () => {
             Ketahui perubahan stok tanpa menebak-nebak.
           </h2>
 
-          <p className="mt-6 max-w-xl text-4xl font-bold tracking-tight sm:text-5xl">
+          <p className="mt-6 max-w-xl text-lg font-bold tracking-tight sm:text-xl">
             StockFlow membantu kamu mengelola daftar produk dan mencatat setiap
             pergerakan stok. Saat barang masuk atau keluar, jumlah terbaru dan
             riwayat transaksinya tersimpan bersama.
