@@ -37,10 +37,8 @@ export default function Dashboard({
     <>
       <Head title="Dashboard" />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 space-y-8 px-4 py-8 md:px-8">
+      <main className="mx-auto w-full flex-1 space-y-8 px-4 py-8 md:px-8">
         <header>
-          <p className="text-sm font-medium text-primary">INVENTORY OVERVIEW</p>
-
           <h1 className="mt-2 text-3xl font-bold tracking-tight">Dashboard</h1>
 
           <p className="mt-2 text-sm text-muted-foreground">
