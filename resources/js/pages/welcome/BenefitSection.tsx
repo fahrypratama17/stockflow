@@ -3,11 +3,11 @@ import { benefits } from '@/data/welcome';
 const BenefitSection = () => {
   return (
     <section id="benefits" className="bg-background py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
+      <div className="mx-auto w-[95%] px-5 md:px-8">
         <div data-reveal className="mb-12">
           <h2
             id="benefits-title"
-            className="mt-4 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl"
+            className="mt-4 max-w-3xl text-4xl font-bold leading-14 sm:text-5xl"
           >
             Fitur penting, tanpa alur yang rumit
           </h2>

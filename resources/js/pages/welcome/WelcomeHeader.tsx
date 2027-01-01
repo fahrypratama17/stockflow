@@ -15,7 +15,9 @@ const WelcomeHeader = ({ navigation }: NavigationProps) => {
           : "not-scrolled not-scrolled-mobile"
       }`}
     >
-      <div className="mx-auto flex w-[98%] items-center justify-between gap-4 px-5 py-4 md:px-8">
+      <div
+        className={`mx-auto flex items-center justify-between gap-4 px-5 py-4 md:px-8 transition-[width] duration-300 ease-in-out ${isScrolled ? "w-[98%]" : "w-[95%]"}`}
+      >
         <Brand />
 
         <nav className="hidden items-center gap-7 text-md font-medium text-muted-foreground md:flex md:gap-12">
