@@ -115,6 +115,6 @@ export default function Register({ passwordRules }: Props) {
 }
 
 Register.layout = {
-  title: "Create an account",
-  description: "Enter your details below to create your account",
+  title: "Buat akun StockFlow",
+  description: "Mulai kelola produk dan pantau perubahan stok dari satu tempat",
 };
