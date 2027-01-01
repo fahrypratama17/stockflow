@@ -4,8 +4,11 @@ namespace App\Providers;
 
 use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -32,6 +35,7 @@ class FortifyServiceProvider extends ServiceProvider
         $this->configureActions();
         $this->configureViews();
         $this->configureRateLimiting();
+        $this->configureVerificationEmail();
     }
 
     /**
@@ -96,5 +100,20 @@ class FortifyServiceProvider extends ServiceProvider
                 ($request->input('credential.id') ?: $request->session()->getId()).'|'.$request->ip(),
             );
         });
+    }
+
+    private function configureVerificationEmail(): void
+    {
+      VerifyEmail::toMailUsing(
+        function (object $user, string $verificationUrl): MailMessage {
+          return (new MailMessage)
+            ->subject('Verifikasi alamat email StockFlow')
+            ->greeting("Halo, {$user->name}!")
+            ->line('Terima kasih sudah membuat akun Stokflow.')
+            ->line('Klik tombol berikut untuk memverifikasi alamat email kamu.')
+            ->action('Verifikasi email', $verificationUrl)
+            ->line('Jika kamu tidak membuat akun StockFlow, abaikan email ini.');
+        }
+      );
     }
 }
