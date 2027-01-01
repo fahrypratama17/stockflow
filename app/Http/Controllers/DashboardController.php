@@ -29,7 +29,7 @@ class DashboardController extends Controller
         ->get(['id', 'name', 'sku', 'unit', 'stock_qty', 'min_stock']),
 
       'recentMovements' => $user->stockMovements()
-        ->with('products:id,name,unit')
+        ->with('product:id,name,unit')
         ->orderByDesc('created_at')
         ->orderByDesc('id')
         ->limit(5)
