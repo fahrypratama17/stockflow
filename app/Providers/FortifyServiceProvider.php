@@ -121,8 +121,13 @@ class FortifyServiceProvider extends ServiceProvider
     private function configurePasswordResetEmail(): void
     {
       ResetPasswordNotification::toMailUsing(
-        function (object $user, string $resetUrl): MailMessage {
-          $minutes = config('auth.password.users.expire');
+        function (object $user, string $token): MailMessage {
+          $resetUrl = route('password.reset', [
+                'token' => $token,
+                'email' => $user->getEmailForPasswordReset(),
+            ]);
+
+          $minutes = config('auth.passwords.users.expire');
 
           return (new MailMessage)
             ->subject('Atur ulang kata sandi StockFlow')

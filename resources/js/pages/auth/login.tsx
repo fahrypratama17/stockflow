@@ -111,7 +111,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
             </Button>
 
             <p className="text-center text-sm text-muted-foreground">
-              Belum punya akun?
+              Belum punya akun?{" "}
               <TextLink
                 href={register()}
                 className="font-semibold text-primary"

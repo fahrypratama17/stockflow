@@ -40,3 +40,9 @@ export type LoginProps = {
   status?: string;
   canResetPassword: boolean;
 }
+
+export type ResetProps = {
+  token: string;
+  email: string;
+  passwordRules: string;
+};
