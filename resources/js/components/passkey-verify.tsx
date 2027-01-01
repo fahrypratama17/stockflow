@@ -45,7 +45,7 @@ export default function PasskeyVerify({
         <Button
           type="button"
           variant="outline"
-          className="w-full cursor-pointer"
+          className="h-11 w-full cursor-pointer bg-card"
           onClick={verify}
           disabled={isLoading}
         >
