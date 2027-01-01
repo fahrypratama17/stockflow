@@ -14,6 +14,7 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
+use Laravel\Fortify\Contracts\ResetPasswordViewResponse;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
 
@@ -36,6 +37,7 @@ class FortifyServiceProvider extends ServiceProvider
         $this->configureViews();
         $this->configureRateLimiting();
         $this->configureVerificationEmail();
+        $this->configurePasswordResetEmail();
     }
 
     /**
@@ -113,6 +115,23 @@ class FortifyServiceProvider extends ServiceProvider
             ->line('Klik tombol berikut untuk memverifikasi alamat email kamu.')
             ->action('Verifikasi email', $verificationUrl)
             ->line('Jika kamu tidak membuat akun StockFlow, abaikan email ini.');
+        }
+      );
+    }
+
+    private function configurePasswordResetEmail(): void
+    {
+      ResetPasswordNotification::toMailUsing(
+        function (object $user, string $resetUrl): MailMessage {
+          $minutes = config('auth.password.users.expire');
+
+          return (new MailMessage)
+            ->subject('Atur ulang kata sandi StockFlow')
+            ->greeting("Halo, {$user->name}!")
+            ->line('Kami menerima permintaan untuk mengatur ulang kata sandi akun StockFlow kamu.')
+            ->action('Atur ulang kata sandi', $resetUrl)
+            ->line("Tautan ini berlaku selama {$minutes} menit.")
+            ->line('Jika kamu tidak meminta reset kata sandi, abaikan email ini.');
         }
       );
     }
