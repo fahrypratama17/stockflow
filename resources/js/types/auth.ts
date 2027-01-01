@@ -30,3 +30,8 @@ export type TwoFactorSetupData = {
 export type TwoFactorSecretKey = {
     secretKey: string;
 };
+
+
+export type VerifyProps = {
+  status?: string;
+}
