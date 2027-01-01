@@ -42,7 +42,7 @@ const WelcomeHeader = ({ navigation }: NavigationProps) => {
             </Link>
           )}
 
-          <Link className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
+          <Link href={navigation.primaryHref} className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
             {navigation.isAuthenticated ? "Dashboard" : "Daftar"}
             <ArrowRight className="size-4" />
           </Link>
