@@ -56,17 +56,6 @@ export function useWelcomeAnimations(
             },
           );
         }
-
-        gsap.to("[data-scroll-progress]", {
-          scaleX: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: root,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: true,
-          },
-        });
       });
 
       return () => media.revert();
