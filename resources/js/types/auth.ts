@@ -35,3 +35,8 @@ export type TwoFactorSecretKey = {
 export type VerifyProps = {
   status?: string;
 }
+
+export type LoginProps = {
+  status?: string;
+  canResetPassword: boolean;
+}

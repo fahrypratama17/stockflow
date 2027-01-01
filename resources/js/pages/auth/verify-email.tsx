@@ -1,5 +1,4 @@
 import { Form, Head, Link, usePage } from "@inertiajs/react";
-import TextLink from "@/components/text-link";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { logout } from "@/routes";
