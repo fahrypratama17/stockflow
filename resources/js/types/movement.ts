@@ -48,3 +48,9 @@ export const filter = [
   { label: "Stok keluar", type: "out", href: "/movements?type=out" },
   { label: "Opname", type: "adj", href: "/movements?type=adj" },
 ];
+
+export type FilterProps = {
+  products: MovementProps["products"];
+  filters: MovementProps["filters"];
+  hasFilters: boolean;
+};
