@@ -24,12 +24,12 @@ export default function Dashboard({
     },
     {
       label: "Stok menipis",
-      value: summary.totalProducts,
+      value: summary.lowStockProducts,
       icon: TriangleAlert,
     },
     {
       label: "Transaksi",
-      value: summary.totalProducts,
+      value: summary.totalTransactions,
       icon: ArrowLeftRight,
     },
   ];
