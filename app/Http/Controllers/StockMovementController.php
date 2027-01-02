@@ -10,44 +10,114 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
+use Carbon\CarbonImmutable;
+use DateTimeImmutable;
 
 class StockMovementController extends Controller
 {
-    public function create(Product $product): Response {
-      Gate::authorize('update', $product);
+  public function create(Product $product): Response {
+    Gate::authorize('update', $product);
 
-      return Inertia::render('products/StockForm', [
-        'product' => $product->only([
-          'id', 'name', 'sku', 'unit', 'stock_qty'
-        ]),
-      ]);
-    }
+    return Inertia::render('products/StockForm', [
+      'product' => $product->only([
+        'id', 'name', 'sku', 'unit', 'stock_qty'
+      ]),
+    ]);
+  }
 
-    public function store(StockMovementRequest $request, Product $product, RecordStockMovement $recorder): RedirectResponse {
-      $recorder->handle($request->user(), $product, $request->validated());
+  public function store(StockMovementRequest $request, Product $product, RecordStockMovement $recorder): RedirectResponse {
+    $recorder->handle($request->user(), $product, $request->validated());
 
-      return redirect()->route('products.index')->with('success', 'Transaksi stok berhasil dicatat.');
-    }
+    return redirect()->route('products.index')->with('success', 'Transaksi stok berhasil dicatat.');
+  }
 
-    public function index(Request $request): Response {
-      $requestedType = $request->query('type');
+  public function index(Request $request): Response {
+    $user = $request->user();
 
-      $type = in_array($requestedType, ['in', 'out', 'adj'], true) ? $requestedType : '';
+    $products = $user->product()
+      ->withTrashed()
+      ->orderBy('name')
+      ->get(['id', 'name', 'sku', 'deleted_at']);
 
-      $movements = $request->user()
-        ->stockMovements()
-        ->with('product:id,name,sku,unit')
-        ->when($type !== '', function ($query) use ($type) {
-          $query->where('type', $type);
-        })
-        ->orderByDesc('created_at')
-        ->orderbyDesc('id')
-        ->paginate(15)
-        ->withQueryString();
+    $requestedProductId = $request->query('product_id');
 
-      return Inertia::render('movements/MovementIndex', [
-        'movements' => $movements,
-        'filters' => ['type' => $type],
-      ]);
-    }
+    $productId = is_string($requestedProductId)
+      && ctype_digit($requestedProductId)
+      && $products->contains('id', (int) $requestedProductId)
+        ? $requestedProductId
+        : '';
+
+    $requestedType = $request->query('type');
+
+    $type = in_array($requestedType, ['in', 'out', 'adj'], true) ? $requestedType : '';
+
+    $validDate = static function (mixed $value): string {
+      if (!is_string($value)) {
+        return '';
+      }
+
+      $date = DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+
+      return $date !== false && $date->format('Y-m-d') === $value
+        ? $value
+        : '';
+    };
+
+    $dateFrom = $validDate($request->query('date_from'));
+    $dateTo = $validDate($request->query('date_to'));
+
+    $filterError = $dateFrom !== ''
+      && $dateTo !== ''
+      && $dateTo < $dateFrom
+        ? 'Tanggal akhir harus sama dengan atau setelah tanggal mulai.'
+        : null;
+
+    $filters = [
+      'product_id' => $productId,
+      'type' => $type,
+      'date_from' => $dateFrom,
+      'date_to' => $dateTo,
+    ];
+
+    $movements = $user
+      ->stockMovements()
+      ->with('product:id,name,sku,unit')
+      ->when($productId !== '', fn ($query) => $query->where('product_id', $productId))
+      ->when($type !== '', fn ($query) => $query->where('type', $type))
+      ->when(
+        $dateFrom !== '' && $filterError === null,
+        fn ($query) => $query->where(
+          'created_at',
+          '>=',
+          CarbonImmutable::parse($dateFrom, 'Asia/Jakarta')
+            ->startOfDay()
+            ->utc()
+        )
+      )
+      ->when(
+        $dateTo !== '' && $filterError === null,
+        fn ($query) => $query->where(
+          'created_at',
+          '<',
+          CarbonImmutable::parse($dateTo, 'Asia/Jakarta')
+            ->addDay()
+            ->startOfDay()
+            ->utc()
+        )
+      )
+      ->orderByDesc('created_at')
+      ->orderbyDesc('id')
+      ->paginate(15)
+      ->appends(array_filter(
+        $filters,
+        fn (string $value) => $value !== ''
+      ));
+
+    return Inertia::render('movements/MovementIndex', [
+      'movements' => $movements,
+      'products' => $products,
+      'filters' => $filters,
+      'filterError' => $filterError,
+    ]);
+  }
 }
