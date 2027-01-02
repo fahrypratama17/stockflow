@@ -1,6 +1,6 @@
 export type Movement = {
   id: number;
-  type: "in" | "out";
+  type: "in" | "out" | "adj";
   quantity: number;
   stock_before: number;
   stock_after: number;
@@ -32,4 +32,5 @@ export const filter = [
   { label: "Semua", type: "", href: "/movements" },
   { label: "Stok masuk", type: "in", href: "/movements?type=in" },
   { label: "Stok keluar", type: "out", href: "/movements?type=out" },
+  { label: "Opname", type: "adj", href: "/movements?type=adj" },
 ];

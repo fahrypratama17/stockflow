@@ -1,7 +1,12 @@
 import { formatDate } from "@/hooks/use-format-date";
 import { filter, MovementProps } from "@/types/movement";
 import { Head, Link } from "@inertiajs/react";
-import { ArrowDownLeft, ArrowUpRight, History } from "lucide-react";
+import {
+  ArrowDownLeft,
+  ArrowUpRight,
+  ClipboardCheck,
+  History,
+} from "lucide-react";
 
 const MovementIndex = ({ movements, filters: activeFilter }: MovementProps) => {
   return (
@@ -62,7 +67,10 @@ const MovementIndex = ({ movements, filters: activeFilter }: MovementProps) => {
 
                 <tbody className="divide-y">
                   {movements.data.map((movement) => {
+                    const isOpname = movement.type === "adj";
                     const isIncoming = movement.type === "in";
+                    const difference =
+                      movement.stock_after - movement.stock_before;
 
                     return (
                       <tr key={movement.id}>
@@ -84,25 +92,25 @@ const MovementIndex = ({ movements, filters: activeFilter }: MovementProps) => {
 
                         <td className="py-4 pr-4">
                           <span className="inline-flex items-center gap-1.5">
-                            {isIncoming ? (
-                              <ArrowDownLeft
-                                aria-hidden="true"
-                                className="size-4 text-stock-safe-text"
-                              />
+                            {isOpname ? (
+                              <ClipboardCheck className="size-4 text-primary" />
+                            ) : isIncoming ? (
+                              <ArrowDownLeft className="size-4 text-stock-safe-text" />
                             ) : (
-                              <ArrowUpRight
-                                aria-hidden="true"
-                                className="size-4 text-stock-low-text"
-                              />
+                              <ArrowUpRight className="size-4 text-stock-low-text" />
                             )}
 
-                            {isIncoming ? "Masuk" : "Keluar"}
+                            {isOpname
+                              ? "Opname"
+                              : isIncoming
+                                ? "Masuk"
+                                : "Keluar"}
                           </span>
                         </td>
 
                         <td className="py-4 pr-4 text-right font-semibold tabular-nums">
-                          {isIncoming ? "+" : "−"}
-                          {movement.quantity}
+                          {difference > 0 ? "+" : ""}
+                          {difference}
                         </td>
 
                         <td className="py-4 pr-4 text-right tabular-nums">

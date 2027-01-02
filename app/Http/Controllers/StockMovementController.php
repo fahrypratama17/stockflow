@@ -32,7 +32,7 @@ class StockMovementController extends Controller
     public function index(Request $request): Response {
       $requestedType = $request->query('type');
 
-      $type = in_array($requestedType, ['in', 'out'], true) ? $requestedType : '';
+      $type = in_array($requestedType, ['in', 'out', 'adj'], true) ? $requestedType : '';
 
       $movements = $request->user()
         ->stockMovements()
