@@ -11,20 +11,21 @@ class DashboardController extends Controller
   public function index(Request $request): Response {
     $user = $request->user();
 
+    $lowStockQuery = $user->products()
+      ->whereColumn('stock_qty', '<=', 'min_stock');
+
     return Inertia::render('dashboard', [
       'summary' => [
         'totalProducts' => $user->products()->count(),
 
-        'lowStockProducts' => $user->products()
-          ->whereColumn('stock_qty', '<=', 'min_stock')
-          ->count(),
+        'lowStockProducts' => (clone $lowStockQuery)->count(),
 
         'totalTransaction' => $user->stockMovements()->count(),
       ],
 
-      'lowStockProducts' => $user->products()
-        ->whereColumn('stock_qty', '<=', 'min_stock')
+      'lowStockProducts' => (clone $lowStockQuery)
         ->orderBy('stock_qty')
+        ->orderBy('name')
         ->limit(5)
         ->get(['id', 'name', 'sku', 'unit', 'stock_qty', 'min_stock']),
 
@@ -33,7 +34,7 @@ class DashboardController extends Controller
         ->orderByDesc('created_at')
         ->orderByDesc('id')
         ->limit(5)
-      ->get(['id', 'product_id', 'type', 'quantity', 'stock_before', 'stock_after', 'created_at']),
+        ->get(['id', 'product_id', 'type', 'quantity', 'created_at']),
     ]);
   }
 }
