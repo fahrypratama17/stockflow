@@ -21,11 +21,25 @@ export type PaginatedMovements = {
   next_page_url: string | null;
 };
 
+export type MovementFilter = {
+  product_id: string;
+  type: "" | "in" | "out" | "adj";
+  date_from: string;
+  date_to: string;
+};
+
+export type FilterProduct = {
+  id: number;
+  name: string;
+  sku: string;
+  deleted_at: string | null;
+};
+
 export type MovementProps = {
   movements: PaginatedMovements;
-  filters: {
-    type: string;
-  };
+  products: FilterProduct[];
+  filters: MovementFilter;
+  filterError: string | null;
 };
 
 export const filter = [
