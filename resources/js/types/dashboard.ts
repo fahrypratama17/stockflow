@@ -15,8 +15,10 @@ export type LowStockProduct = {
 
 export type RecentMovement = {
   id: number;
-  type: "in" | "out";
+  type: "in" | "out" | "adj";
   quantity: number;
+  stock_before: number;
+  stock_after: number;
   created_at: string;
   product: {
     name: string;

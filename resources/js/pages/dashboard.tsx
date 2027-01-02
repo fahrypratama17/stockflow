@@ -140,7 +140,10 @@ export default function Dashboard({
             ) : (
               <ul className="mt-5 divide-y">
                 {recentMovements.map((movement) => {
-                  const isIncoming = movement.type === "in";
+                  const difference =
+                    movement.stock_after - movement.stock_before;
+                  const isOpname = movement.type === "adj";
+                  const isIncoming = difference > 0;
 
                   return (
                     <li
@@ -169,8 +172,9 @@ export default function Dashboard({
                       </div>
 
                       <span className="text-sm font-semibold tabular-nums">
-                        {isIncoming ? "+" : "−"}
-                        {numberFormatter.format(movement.quantity)}
+                        {isOpname ? "Opname: " : ""}
+                        {difference > 0 ? "+" : ""}
+                        {numberFormatter.format(difference)}
                         {movement.product?.unit
                           ? ` ${movement.product.unit}`
                           : ""}

@@ -33,7 +33,7 @@ class DashboardController extends Controller
         ->orderByDesc('created_at')
         ->orderByDesc('id')
         ->limit(5)
-        ->get(['id', 'product_id', 'type', 'quantity', 'created_at']),
+      ->get(['id', 'product_id', 'type', 'quantity', 'stock_before', 'stock_after', 'created_at']),
     ]);
   }
 }
