@@ -34,7 +34,7 @@ class StockMovementController extends Controller
   public function index(Request $request): Response {
     $user = $request->user();
 
-    $products = $user->product()
+    $products = $user->products()
       ->withTrashed()
       ->orderBy('name')
       ->get(['id', 'name', 'sku', 'deleted_at']);
