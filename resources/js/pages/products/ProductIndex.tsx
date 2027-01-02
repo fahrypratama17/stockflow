@@ -95,6 +95,12 @@ const ProductIndex = ({ products, filters }: ProductProps) => {
                           Ubah stok
                         </Link>
                         <Link
+                          href={`/products/${product.id}/opname`}
+                          className="mr-4 font-medium text-primary hover:underline"
+                        >
+                          Opname
+                        </Link>
+                        <Link
                           href={`/products/${product.id}/edit`}
                           className="mr-4 font-medium text-primary hover:underline"
                         >
