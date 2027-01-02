@@ -80,7 +80,6 @@ test('stok keluar melebihi stok tersedia ditolak tanpa mencatat transaksi', func
 
     expect($product->fresh()->stock_qty)->toBe(5);
 
-    // Hanya transaksi masuk yang tersimpan.
     $this->assertDatabaseCount('stock_movements', 1);
 });
 
