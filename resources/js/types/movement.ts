@@ -59,3 +59,7 @@ export type TableProps = {
   movements: MovementProps["movements"]["data"];
   hasFilters: boolean;
 };
+
+export type PaginationProps = {
+  movements: MovementProps["movements"];
+};
