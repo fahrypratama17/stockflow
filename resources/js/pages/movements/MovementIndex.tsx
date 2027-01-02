@@ -1,6 +1,8 @@
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { formatDate } from "@/hooks/use-format-date";
-import { filter, MovementProps } from "@/types/movement";
-import { Head, Link } from "@inertiajs/react";
+import { MovementProps } from "@/types/movement";
+import { Form, Head, Link } from "@inertiajs/react";
 import {
   ArrowDownLeft,
   ArrowUpRight,
@@ -8,7 +10,14 @@ import {
   History,
 } from "lucide-react";
 
-const MovementIndex = ({ movements, filters: activeFilter }: MovementProps) => {
+const MovementIndex = ({
+  movements,
+  products,
+  filters,
+  filterError,
+}: MovementProps) => {
+  const hasFilters = Object.values(filters).some(Boolean);
+
   return (
     <>
       <Head title="Riwayat Transaksi" />
@@ -23,21 +32,106 @@ const MovementIndex = ({ movements, filters: activeFilter }: MovementProps) => {
         </header>
 
         <section className="rounded-xl border bg-card p-4 shadow-md md:p-6">
-          <nav className="mb-6 flex flex-wrap gap-2">
-            {filter.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className={
-                  activeFilter.type === item.type
-                    ? "rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-                    : "rounded-lg bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:opacity-80"
-                }
+          <Form
+            key={[
+              filters.product_id,
+              filters.type,
+              filters.date_from,
+              filters.date_to,
+            ].join("|")}
+            action="/movements"
+            method="get"
+            className="mb-6 grid gap-4 rounded-xl border border-border bg-secondary/40 p-4 md:grid-cols-2 xl:grid-cols-4"
+          >
+            <div className="space-y-2">
+              <label htmlFor="product_id" className="text-sm font-medium">
+                Produk
+              </label>
+
+              <select
+                id="product_id"
+                name="product_id"
+                defaultValue={filters.product_id}
+                className="h-10 w-full rounded-md border-input bg-background px-3 text-sm"
               >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+                <option value="">Semua produk</option>
+
+                {products.map((product) => (
+                  <option key={product.id} value={product.id}>
+                    {product.name} · {product.sku}{" "}
+                    {product.deleted_at ? " (diarsipkan)" : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-2">
+              <label htmlFor="type" className="text-sm font-medium">
+                Jenis transaksi
+              </label>
+
+              <select
+                id="type"
+                name="type"
+                defaultValue={filters.type}
+                className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+              >
+                <option value="">Semua jenis</option>
+                <option value="in">Stok masuk</option>
+                <option value="out">Stok keluar</option>
+                <option value="adj">Opname</option>
+              </select>
+            </div>
+
+            <div className="space-y-2">
+              <label htmlFor="date_from" className="text-sm font-medium">
+                Dari tanggal
+              </label>
+
+              <Input
+                id="date_from"
+                name="date_from"
+                type="date"
+                defaultValue={filters.date_from}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label htmlFor="date_to" className="text-sm font-medium">
+                Sampai tanggal
+              </label>
+
+              <Input
+                id="date_to"
+                name="date_to"
+                type="date"
+                defaultValue={filters.date_to}
+                min={filters.date_from || undefined}
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 md:col-span-2 xl:col-span-4">
+              <Button type="submit">Terapkan filter</Button>
+
+              {hasFilters && (
+                <Link
+                  href="/movements"
+                  className="text-sm font-medium text-muted-foreground hover:text-foreground"
+                >
+                  Reset filter
+                </Link>
+              )}
+            </div>
+          </Form>
+
+          {filterError && (
+            <p
+              role="alert"
+              className="mb-5 rounded-lg bg-stock-low-bg p-4 text-sm text-stock-low-text"
+            >
+              {filterError}
+            </p>
+          )}
 
           {movements.data.length === 0 ? (
             <div className="py-14 text-center">
@@ -46,9 +140,9 @@ const MovementIndex = ({ movements, filters: activeFilter }: MovementProps) => {
               <h2 className="mt-4 font-semibold">Belum ada transaksi</h2>
 
               <p className="mt-2 text-sm text-muted-foreground">
-                {activeFilter.type
-                  ? "Tidak ada transaksi untuk filter ini."
-                  : "Transaksi stok masuk dan keluar akan muncul di sini."}
+                {hasFilters
+                  ? "Tidak ada transaksi yang sesuai dengan filter"
+                  : "Transaksi stok dan opname akan muncul disini."}
               </p>
             </div>
           ) : (
