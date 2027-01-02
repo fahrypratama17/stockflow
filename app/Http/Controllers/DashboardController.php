@@ -20,7 +20,7 @@ class DashboardController extends Controller
 
         'lowStockProducts' => (clone $lowStockQuery)->count(),
 
-        'totalTransaction' => $user->stockMovements()->count(),
+        'totalTransactions' => $user->stockMovements()->count(),
       ],
 
       'lowStockProducts' => (clone $lowStockQuery)
@@ -34,7 +34,7 @@ class DashboardController extends Controller
         ->orderByDesc('created_at')
         ->orderByDesc('id')
         ->limit(5)
-        ->get(['id', 'product_id', 'type', 'quantity', 'created_at']),
+        ->get(['id', 'product_id', 'type', 'quantity', 'stock_before', 'stock_after', 'created_at']),
     ]);
   }
 }
