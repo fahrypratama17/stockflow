@@ -1,4 +1,5 @@
 import MovementFilters from "@/components/movement-filter";
+import MovementTable from "@/components/movement-table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { formatDate } from "@/hooks/use-format-date";
@@ -48,94 +49,7 @@ const MovementIndex = ({
             </p>
           )}
 
-          {movements.data.length === 0 ? (
-            <div className="py-14 text-center">
-              <History className="mx-auto size-10 text-muted-foreground" />
-
-              <h2 className="mt-4 font-semibold">Belum ada transaksi</h2>
-
-              <p className="mt-2 text-sm text-muted-foreground">
-                {hasFilters
-                  ? "Tidak ada transaksi yang sesuai dengan filter"
-                  : "Transaksi stok dan opname akan muncul disini."}
-              </p>
-            </div>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-190 text-left text-sm">
-                <thead className="border-b text-muted-foreground">
-                  <tr>
-                    <th className="pb-3 font-medium">Tanggal</th>
-                    <th className="pb-3 font-medium">Produk</th>
-                    <th className="pb-3 font-medium">Jenis</th>
-                    <th className="pb-3 text-right font-medium">Jumlah</th>
-                    <th className="pb-3 text-right font-medium">Stok Akhir</th>
-                    <th className="pb-3 pl-5 font-medium">Catatan</th>
-                  </tr>
-                </thead>
-
-                <tbody className="divide-y">
-                  {movements.data.map((movement) => {
-                    const isOpname = movement.type === "adj";
-                    const isIncoming = movement.type === "in";
-                    const difference =
-                      movement.stock_after - movement.stock_before;
-
-                    return (
-                      <tr key={movement.id}>
-                        <td className="whitespace-nowrap py-4 pr-4">
-                          <time dateTime={movement.created_at}>
-                            {formatDate(movement.created_at)}
-                          </time>
-                        </td>
-
-                        <td className="py-4 pr-4">
-                          <p className="font-medium">
-                            {movement.product?.name ?? "Produk tidak tersedia"}
-                          </p>
-
-                          <p className="font-mono text-xs text-muted-foreground">
-                            {movement.product?.sku ?? "—"}
-                          </p>
-                        </td>
-
-                        <td className="py-4 pr-4">
-                          <span className="inline-flex items-center gap-1.5">
-                            {isOpname ? (
-                              <ClipboardCheck className="size-4 text-primary" />
-                            ) : isIncoming ? (
-                              <ArrowDownLeft className="size-4 text-stock-safe-text" />
-                            ) : (
-                              <ArrowUpRight className="size-4 text-stock-low-text" />
-                            )}
-
-                            {isOpname
-                              ? "Opname"
-                              : isIncoming
-                                ? "Masuk"
-                                : "Keluar"}
-                          </span>
-                        </td>
-
-                        <td className="py-4 pr-4 text-right font-semibold tabular-nums">
-                          {difference > 0 ? "+" : ""}
-                          {difference}
-                        </td>
-
-                        <td className="py-4 pr-4 text-right tabular-nums">
-                          {movement.stock_after} {movement.product?.unit ?? ""}
-                        </td>
-
-                        <td className="py-4 pl-5 text-muted-foreground">
-                          {movement.note || "—"}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          )}
+          <MovementTable movements={movements.data} hasFilters={hasFilters} />
 
           {movements.last_page > 1 && (
             <div className="mt-6 flex items-center justify-between border-t pt-5 text-sm">

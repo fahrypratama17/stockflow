@@ -54,3 +54,8 @@ export type FilterProps = {
   filters: MovementProps["filters"];
   hasFilters: boolean;
 };
+
+export type TableProps = {
+  movements: MovementProps["movements"]["data"];
+  hasFilters: boolean;
+};
